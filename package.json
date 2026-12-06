@@ -1,0 +1,21 @@
+
+{
+  "name": "koredeai",
+  "version": "1.0.0",
+  "description": "KoredeAI - Personal AI Content Creation Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "multer": "^2.0.2",
+    "uuid": "^11.1.0"
+  }
+}
