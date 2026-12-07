@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>KoredeAI - Your Creative AI Studio</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#080b16;
+  color:#f5f6ff;
+  min-height:100vh;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;background:#0d1121;
+  border-right:1px solid #252b40;
+  padding:25px 16px;flex-shrink:0;
+}
+.logo{font-size:25px;font-weight:800;margin-bottom:35px}
+.logo span{color:#8b70ff}
+.tagline{font-size:11px;color:#929ab2;margin-top:5px}
+.nav-title{font-size:11px;color:#77809a;margin:25px 10px 12px}
+.nav-btn{
+  display:block;width:100%;text-align:left;
+  padding:13px;border:0;border-radius:10px;
+  background:transparent;color:#b9c0d5;
+  margin-bottom:7px;
+}
+.nav-btn.active,.nav-btn:hover{
+  background:#242044;color:white;
+}
+.sidebar-note{
+  margin-top:35px;padding:13px;
+  background:#171b30;border-radius:12px;
+  font-size:12px;color:#aeb5ca;line-height:1.6;
+}
+main{flex:1;min-width:0;padding:28px}
+.topbar{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:28px;
+}
+.topbar h1{font-size:23px}
+.status{
+  font-size:11px;color:#76e3ae;
+  background:#112a25;padding:8px 12px;border-radius:20px;
+}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  padding:30px 25px;border-radius:20px;
+  background:linear-gradient(120deg,#242052,#17234b,#142b3a);
+  margin-bottom:25px;
+}
+.hero h2{font-size:30px;margin-bottom:10px}
+.hero p{color:#c3c7dc;line-height:1.6}
+.cards{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;margin:20px 0;
+}
+.feature{
+  background:#111629;border:1px solid #252c43;
+  padding:22px;border-radius:16px;
+}
+.feature .emoji{font-size:26px;margin-bottom:13px}
+.feature h3{font-size:16px;margin-bottom:8px}
+.feature p{font-size:13px;color:#9da7c0;line-height:1.5}
+.panel{
+  background:#111629;border:1px solid #252c43;
+  border-radius:16px;padding:22px;margin-bottom:18px;
+}
+.panel h2{font-size:19px;margin-bottom:10px}
+.panel p{font-size:13px;color:#a5aec5;line-height:1.6}
+textarea,input[type=text],select{
+  width:100%;background:#090e1c;
+  border:1px solid #303852;border-radius:10px;
+  color:white;padding:14px;outline:none;
+}
+textarea{min-height:115px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:#9278ff}
+.primary{
+  background:linear-gradient(100deg,#795cff,#a05bfa);
+  color:white;border:0;border-radius:10px;
+  padding:13px 19px;font-weight:bold;
+}
+.secondary{
+  background:#242b42;color:white;
+  border:1px solid #3b4562;border-radius:10px;
+  padding:12px 16px;
+}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+.result{
+  white-space:pre-wrap;line-height:1.7;
+  background:#090e1c;border:1px solid #283149;
+  padding:16px;border-radius:12px;
+  margin-top:15px;min-height:55px;
+  overflow-wrap:anywhere;
+}
+.muted{color:#8994ae;font-size:12px}
+.upload{
+  display:block;padding:25px;text-align:center;
+  border:2px dashed #444d6d;border-radius:13px;
+  background:#0b1020;margin-top:15px;
+}
+.upload input{max-width:100%;margin-top:12px}
+.preview{
+  display:block;max-width:100%;max-height:360px;
+  object-fit:contain;margin:15px auto;border-radius:12px;
+}
+.hidden{display:none!important}
+label{display:block;font-size:13px;color:#c5cce0;margin:15px 0 8px}
+audio{width:100%;margin-top:15px}
+footer{color:#65708a;font-size:11px;text-align:center;padding:25px}
+@media(max-width:700px){
+  .app{display:block}
+  .sidebar{width:100%;padding:15px}
+  .logo{margin-bottom:12px}
+  .nav-title,.sidebar-note{display:none}
+  .nav-list{display:flex;overflow-x:auto;gap:7px}
+  .nav-btn{white-space:nowrap;width:auto;margin:0;padding:11px}
+  main{padding:17px}
+  .hero h2{font-size:24px}
+  .cards{grid-template-columns:1fr}
+  .topbar h1{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">Korede<span>AI</span>
+    <div class="tagline">YOUR CREATIVE AI STUDIO</div>
+  </div>
+
+  <div class="nav-title">WORKSPACE</div>
+  <div class="nav-list">
+    <button class="nav-btn active" data-page="home">🏠 Home</button>
+    <button class="nav-btn" data-page="chat">💬 AI Assistant</button>
+    <button class="nav-btn" data-page="images">🖼️ Image Studio</button>
+    <button class="nav-btn" data-page="videos">🎬 Video Studio</button>
+    <button class="nav-btn" data-page="voice">🎙️ Voice Studio</button>
+    <button class="nav-btn" data-page="music">🎵 Music Studio</button>
+  </div>
+
+  <div class="sidebar-note">
+    <strong>KoredeAI v1.0</strong><br>
+    Your creative workspace for AI-powered content.
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <h1 id="pageTitle">Welcome to KoredeAI</h1>
+    <div class="status">● API CONNECTED</div>
+  </div>
+
+  <section class="page active" id="home">
+    <div class="hero">
+      <h2>Create Without Limits.</h2>
+      <p>Welcome to KoredeAI. Your creative workspace for ideas, images, videos and voice projects.</p>
+    </div>
+
+    <div class="cards">
+      <div class="feature">
+        <div class="emoji">💬</div>
+        <h3>AI Assistant</h3>
+        <p>Ask questions, develop ideas and create scripts with KoredeAI.</p>
+        <div class="actions"><button class="primary" onclick="showPage('chat')">Open Assistant</button></div>
+      </div>
+
+      <div class="feature">
+        <div class="emoji">🖼️</div>
+        <h3>Image Studio</h3>
+        <p>Upload and preview your images. AI image generation will be enabled when a model is configured.</p>
+        <div class="actions"><button class="primary" onclick="showPage('images')">Open Studio</button></div>
+      </div>
+
+      <div class="feature">
+        <div class="emoji">🎬</div>
+        <h3>Video Studio</h3>
+        <p>Explore your video workspace and prepare image-to-video projects.</p>
+        <div class="actions"><button class="primary" onclick="showPage('videos')">Open Studio</button></div>
+      </div>
+
+      <div class="feature">
+        <div class="emoji">🎙️</div>
+        <h3>Voice Studio</h3>
+        <p>Turn text into spoken audio using your browser's available speech voice.</p>
+        <div class="actions"><button class="primary" onclick="showPage('voice')">Open Studio</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="chat">
+    <div class="panel">
+      <h2>💬 KoredeAI Assistant</h2>
+      <p>Chat with your AI assistant. Your messages are sent to your Cloudflare Worker.</p>
+      <label for="chatPrompt">Your message</label>
+      <textarea id="chatPrompt" placeholder="Ask KoredeAI anything..."></textarea>
+      <div class="actions">
+        <button class="primary" id="sendChat">Send Message</button>
+        <button class="secondary" onclick="document.getElementById('chatPrompt').value=''">Clear</button>
+      </div>
+      <div class="result" id="chatResult">Your AI response will appear here.</div>
+    </div>
+  </section>
+
+  <section class="page" id="images">
+    <div class="panel">
+      <h2>🖼️ Image Studio</h2>
+      <p>Upload an image to preview it. Image generation and AI editing require an image model on the backend.</p>
+
+      <label class="upload">
+        Choose an image from your device
+        <input type="file" id="imageFile" accept="image/*">
+      </label>
+
+      <img id="imagePreview" class="preview hidden" alt="Your uploaded image preview">
+
+      <label for="imagePrompt">Describe the image you want to create or edit</label>
+      <textarea id="imagePrompt" placeholder="Describe your creative idea..."></textarea>
+
+      <div class="actions">
+        <button class="primary" id="generateImage">Generate Image</button>
+        <button class="secondary" id="editImage">AI Edit Image</button>
+      </div>
+      <div class="result" id="imageResult">Your image workspace is ready. AI image services are not configured yet.</div>
+    </div>
+  </section>
+
+  <section class="page" id="videos">
+    <div class="panel">
+      <h2>🎬 Video Studio</h2>
+      <p>Prepare your video project. The video-processing service must be connected before videos can be generated.</p>
+
+      <label class="upload">
+        Choose an image for your video project
+        <input type="file" id="videoImage" accept="image/*">
+      </label>
+
+      <img id="videoPreview" class="preview hidden" alt="Video project image preview">
+
+      <label for="videoPrompt">Describe your video</label>
+      <textarea id="videoPrompt" placeholder="Describe the movement, atmosphere and scene..."></textarea>
+
+      <div class="actions">
+        <button class="primary" id="createVideo">Create Video</button>
+      </div>
+      <div class="result" id="videoResult">Your video workspace is ready. A video-processing service is still required.</div>
+    </div>
+  </section>
+
+  <section class="page" id="voice">
+    <div class="panel">
+      <h2>🎙️ Voice Studio</h2>
+      <p>Enter your script and use a speech voice available on your device or browser.</p>
+
+      <label for="voiceText">Your voice-over script</label>
+      <textarea id="voiceText" placeholder="Paste your documentary narration here..."></textarea>
+
+      <label for="voiceChoice">Available voice</label>
+      <select id="voiceChoice">
+        <option value="">Default device voice</option>
+      </select>
+
+      <div class="actions">
+        <button class="primary" id="speakText">▶ Speak Script</button>
+        <button class="secondary" id="stopSpeech">■ Stop</button>
+      </div>
+      <div class="result" id="voiceResult">Your browser's available speech service will be used. This is not a cloud AI voice service.</div>
+    </div>
+  </section>
+
+  <section class="page" id="music">
+    <div class="panel">
+      <h2>🎵 Music Studio</h2>
+      <p>Upload your own music or audio file and play it in your workspace.</p>
+
+      <label class="upload">
+        Select an audio file
+        <input type="file" id="musicFile" accept="audio/*">
+      </label>
+
+      <audio id="musicPlayer" controls class="hidden"></audio>
+      <div class="result" id="musicResult">No audio selected yet.</div>
+    </div>
+  </section>
+
+  <footer>KoredeAI © 2026 · Your Creative AI Studio</footer>
+</main>
+</div>
+
+<script>
+const API = "https://koredeai-api.adejojutajudeen098.workers.dev";
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+  document.getElementById(page).classList.add("active");
+
+  const button = document.querySelector('[data-page="' + page + '"]');
+  if (button) button.classList.add("active");
+
+  const titles = {
+    home:"Welcome to KoredeAI",
+    chat:"AI Assistant",
+    images:"Image Studio",
+    videos:"Video Studio",
+    voice:"Voice Studio",
+    music:"Music Studio"
+  };
+
+  document.getElementById("pageTitle").textContent = titles[page];
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+async function apiRequest(path, data) {
+  const response = await fetch(API + path, {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  });
+
+  const result = await response.json();
+  return {httpStatus:response.status,...result};
+}
+
+document.getElementById("sendChat").addEventListener("click", async () => {
+  const prompt = document.getElementById("chatPrompt").value.trim();
+  const output = document.getElementById("chatResult");
+  const button = document.getElementById("sendChat");
+
+  if (!prompt) {
+    output.textContent = "Please enter a message first.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Thinking...";
+  output.textContent = "KoredeAI is preparing your response...";
+
+  try {
+    const data = await apiRequest("/api/chat",{prompt});
+
+    if (!data.success) {
+      throw new Error(data.error || data.message || "AI request failed.");
+    }
+
+    output.textContent = typeof data.result === "string"
+      ? data.result
+      : JSON.stringify(data.result,null,2);
+
+  } catch(error) {
+    output.textContent = "Connection error: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send Message";
+  }
+});
+
+function setupImagePreview(inputId,previewId,resultId) {
+  document.getElementById(inputId).addEventListener("change",event => {
+    const file = event.target.files[0];
+    const preview = document.getElementById(previewId);
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      document.getElementById(resultId).textContent = "Please select an image file.";
+      return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.classList.remove("hidden");
+    document.getElementById(resultId).textContent =
+      "Image uploaded and previewed locally: " + file.name;
+  });
+}
+
+setupImagePreview("imageFile","imagePreview","imageResult");
+setupImagePreview("videoImage","videoPreview","videoResult");
+
+document.getElementById("generateImage").addEventListener("click", async () => {
+  const prompt = document.getElementById("imagePrompt").value.trim();
+  const output = document.getElementById("imageResult");
+
+  if (!prompt) {
+    output.textContent = "Please describe the image you want.";
+    return;
+  }
+
+  output.textContent = "Checking image generation service...";
+
+  try {
+    const data = await apiRequest("/api/image",{prompt});
+    output.textContent = data.message || data.error || "Image generation is not available.";
+  } catch(error) {
+    output.textContent = "Connection error: " + error.message;
+  }
+});
+
+document.getElementById("editImage").addEventListener("click", () => {
+  const file = document.getElementById("imageFile").files[0];
+  const output = document.getElementById("imageResult");
+
+  if (!file) {
+    output.textContent = "Please upload an image first.";
+    return;
+  }
+
+  output.textContent = "Your image is uploaded and previewed. AI editing is not yet connected to the backend.";
+});
+
+document.getElementById("createVideo").addEventListener("click", async () => {
+  const prompt = document.getElementById("videoPrompt").value.trim();
+  const file = document.getElementById("videoImage").files[0];
+  const output = document.getElementById("videoResult");
+
+  if (!file || !prompt) {
+    output.textContent = "Please upload an image and describe your video.";
+    return;
+  }
+
+  output.textContent = "Checking video service...";
+
+  try {
+    const data = await apiRequest("/api/video",{prompt});
+    output.textContent = data.message || data.error || "Video creation is not available.";
+  } catch(error) {
+    output.textContent = "Connection error: " + error.message;
+  }
+});
+
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+
+  const select = document.getElementById("voiceChoice");
+  const voices = speechSynthesis.getVoices();
+  const previous = select.value;
+
+  select.innerHTML = '<option value="">Default device voice</option>';
+
+  voices.forEach((voice,index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = voice.name + " (" + voice.lang + ")";
+    select.appendChild(option);
+  });
+
+  select.value = previous;
+}
+
+if ("speechSynthesis" in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+document.getElementById("speakText").addEventListener("click", () => {
+  const text = document.getElementById("voiceText").value.trim();
+  const output = document.getElementById("voiceResult");
+
+  if (!text) {
+    output.textContent = "Please enter your script first.";
+    return;
+  }
+
+  if (!("speechSynthesis" in window)) {
+    output.textContent = "Speech playback is not supported by this browser.";
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  const choice = document.getElementById("voiceChoice").value;
+  const voices = speechSynthesis.getVoices();
+
+  if (choice !== "" && voices[Number(choice)]) {
+    speech.voice = voices[Number(choice)];
+  }
+
+  speech.onstart = () => output.textContent = "Speaking your script...";
+  speech.onend = () => output.textContent = "Finished speaking.";
+  speech.onerror = () => output.textContent = "Speech playback failed.";
+
+  speechSynthesis.speak(speech);
+});
+
+document.getElementById("stopSpeech").addEventListener("click", () => {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  document.getElementById("voiceResult").textContent = "Speech stopped.";
+});
+
+document.getElementById("musicFile").addEventListener("change",event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const player = document.getElementById("musicPlayer");
+  player.src = URL.createObjectURL(file);
+  player.classList.remove("hidden");
+
+  document.getElementById("musicResult").textContent =
+    "Ready to play: " + file.name;
+});
+
+fetch(API + "/api/health")
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      document.querySelector(".status").textContent = "● API ONLINE";
+    }
+  })
+  .catch(() => {
+    document.querySelector(".status").textContent = "● API CONNECTION ISSUE";
+    document.querySelector(".status").style.color = "#ff9999";
+  });
+</script>
+</body>
+</html>
